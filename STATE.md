@@ -1,7 +1,7 @@
 # QA web with Selenium (Java) — state
 
 Last update: 2026-12-03
-Phase: F3 — Review (T1–T5 done; T6 next)
+Phase: F4 — Close (T1–T6 done; reviews PASS; merge and v1.0.0 await manager approval)
 
 ## Waiting on Miguel
 
@@ -13,7 +13,7 @@ none
 
 ## Next step
 
-- T6: diff-reviewer, review-risk, review-reliability; manager approval; merge and v1.0.0.
+- Manager approval, then merge `feat/qa-selenium` into main (`--no-ff`), tag v1.0.0, push, delete the branch.
 
 ## Blocks
 

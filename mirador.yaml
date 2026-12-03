@@ -1,0 +1,5 @@
+schema: mirador.v1
+code: 'L44'
+name: QA web with Selenium (Java)
+phase: F2
+phase_goal: 'Build: framework, 40 scenarios, benchmark'

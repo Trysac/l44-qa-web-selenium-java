@@ -8,3 +8,9 @@
 HANDOFF.md
 CLAUDE.local.md
 .claude/settings.local.json
+# Build and run outputs
+target/
+.sut/
+results/
+!docs/scoreboard/
+evidence/**/tmp/

@@ -1,0 +1,24 @@
+# Manifest for the Portfolio Hub. Figures are read from the evidence files below.
+schemaVersion: 1
+id: l44-qa-web-selenium-java
+title: QA web · Selenium (Java)
+tagline: The L42 catalogue in Java 25 + Selenium 4 BiDi, scored against the same seeded defects
+type: tooling
+domains: [testing, qa, accessibility, web-frontend]
+status: beta
+featured: false
+period: { start: '2026-12', end: null }
+role: QA engineer (test framework, automation, measurement)
+stack: [java, selenium, webdriver-bidi, junit, assertj, axe-core, maven, jacoco, json-schema]
+links:
+  demo: null
+  video: null
+  caseStudy: hub
+problem: >-
+  Selenium is often judged by flaky legacy suites. Few run it, written well, on the same scenarios and seeded
+  defects as Playwright and Cypress.
+outcomes: []
+evidence:
+  - { kind: other, source: docs/scoreboard/scoreboard.json }
+highlights: [seeded-defects, webdriver-bidi, schema-checked-results, accessibility]
+learnings: []

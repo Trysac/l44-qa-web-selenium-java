@@ -50,3 +50,5 @@
 - **A hand e2e run must not add a second control.** `make e2e` named its run `local`, so the bench folder held two
   control runs and the scoreboard picked whichever it read first. The e2e target now takes the run name from the
   SUT build that is up (`.sut/pids.json`), and the scoreboard rejects a duplicate set.
+- **A pre-push hook that writes a tracked file dirties the tree.** `make ci` appends to `devlog/ci.jsonl`, so after
+  every push `git checkout main` refuses. Commit the devlog line before switching branches.

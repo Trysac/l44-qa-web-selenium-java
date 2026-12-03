@@ -31,3 +31,6 @@
   the session deadlocks until timeout.
 - **A green benchmark does not prove a failure path.** No bench run hit an unexpected console error, so R10 was
   never exercised; prove it with a focused probe that triggers the failure on purpose.
+- **Ban a call by its method shape, not by one way of writing it.** The first `TimeUnit.sleep` rule matched only
+  three units behind a dot, so `TimeUnit.HOURS.sleep` and a static `SECONDS.sleep` passed Checkstyle. The rule now
+  lists every unit with a word boundary; prove a ban with a probe file that holds each form.

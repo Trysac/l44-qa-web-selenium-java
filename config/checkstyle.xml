@@ -16,7 +16,7 @@
     </module>
     <module name="RegexpSinglelineJava">
       <property name="id" value="noTimeUnitSleep"/>
-      <property name="format" value="\.(SECONDS|MILLISECONDS|MINUTES)\s*\.\s*sleep\s*\("/>
+      <property name="format" value="\b(NANOSECONDS|MICROSECONDS|MILLISECONDS|SECONDS|MINUTES|HOURS|DAYS)\s*\.\s*sleep\s*\("/>
       <property name="ignoreComments" value="true"/>
       <property name="message" value="TimeUnit.sleep is banned: wait for a condition (ADR-0002)."/>
     </module>

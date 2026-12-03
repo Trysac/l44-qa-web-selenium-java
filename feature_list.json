@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "rules": "NEVER delete or edit steps/descriptions; mutate ONLY `passes` after running `verification_cmd`.",
+  "features": [
+    { "id": "F001", "category": "config", "description": "QaConfig refuses non-loopback or non-http SUT/Grid/Toxiproxy URLs", "spec_ref": "SPEC.md#R4", "verification_cmd": "make ci", "passes": true },
+    { "id": "F002", "category": "lint", "description": "Checkstyle fails on sleeps, non-zero implicit waits, By.xpath and By.className", "spec_ref": "SPEC.md#R5", "verification_cmd": "make ci", "passes": true },
+    { "id": "F003", "category": "data", "description": "verify-catalog: one @Scenario method per catalogue id, no unknown ids", "spec_ref": "SPEC.md#R1", "verification_cmd": "make ci", "passes": true },
+    { "id": "F004", "category": "data", "description": "QaResultsExtension writes schema-valid qa-results.v1 with not-run entries", "spec_ref": "SPEC.md#R2", "verification_cmd": "make ci", "passes": true },
+    { "id": "F005", "category": "data", "description": "Scoreboard exits 2 on unknown id, catalogue mismatch or schema error", "spec_ref": "SPEC.md#R3", "verification_cmd": "make ci", "passes": true },
+    { "id": "F006", "category": "quality", "description": "JaCoCo line coverage >= 85 % on support/", "spec_ref": "SPEC.md#R7", "verification_cmd": "make ci", "passes": true },
+    { "id": "F007", "category": "e2e", "description": "Defect guard aborts when <html data-qa-bugs> differs from AFORO_QA_BUGS", "spec_ref": "SPEC.md#R6", "verification_cmd": "make e2e", "passes": true },
+    { "id": "F008", "category": "e2e", "description": "BiDi console errors fail the scenario", "spec_ref": "SPEC.md#R10", "verification_cmd": "make e2e", "passes": true },
+    { "id": "F009", "category": "e2e", "description": ">= 38/40 control scenarios pass on Chrome, none fail", "spec_ref": "SPEC.md#R8", "verification_cmd": "make sut-up && make e2e", "passes": true },
+    { "id": "F010", "category": "bench", "description": "Scoreboard for selenium vs pinned L42 figures", "spec_ref": "SPEC.md#R9", "verification_cmd": "make bugs && make scoreboard", "passes": true }
+  ]
+}

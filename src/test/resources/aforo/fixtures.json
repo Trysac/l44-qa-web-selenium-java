@@ -1,0 +1,315 @@
+{
+  "clock": "2027-03-01T12:00:00Z",
+  "password": "Aforo-Demo-2027!",
+  "users": {
+    "ava": {
+      "id": "03bc09ee-af08-52ea-bc79-97bf730adc11",
+      "email": "ava@aforo.example",
+      "displayName": "Ava Thompson",
+      "roles": {
+        "northwind": "owner"
+      }
+    },
+    "noah": {
+      "id": "b656f00c-7d25-57c9-8712-9cbe00c5a867",
+      "email": "noah@aforo.example",
+      "displayName": "Noah Patel",
+      "roles": {
+        "northwind": "staff"
+      }
+    },
+    "lucia": {
+      "id": "de0aaa2b-2b79-559d-8ad4-436e5abd3ecb",
+      "email": "lucia@aforo.example",
+      "displayName": "Lucía Quispe",
+      "roles": {
+        "ateneo-andino": "owner"
+      }
+    },
+    "mateo": {
+      "id": "1799616d-c7d8-5906-8052-c5c0c8401c62",
+      "email": "mateo@aforo.example",
+      "displayName": "Mateo Huamán",
+      "roles": {
+        "ateneo-andino": "staff"
+      }
+    },
+    "carmen": {
+      "id": "2e5a1a81-1ed0-5827-ac9b-2907f3117161",
+      "email": "carmen@aforo.example",
+      "displayName": "Carmen Ruiz",
+      "roles": {
+        "casa-del-taller": "owner"
+      }
+    },
+    "diego": {
+      "id": "28669f95-ff7b-5be6-8297-6e924f40fa26",
+      "email": "diego@aforo.example",
+      "displayName": "Diego Navarro",
+      "roles": {
+        "casa-del-taller": "staff"
+      }
+    },
+    "emma": {
+      "id": "007cb68e-f694-53c2-be80-0f28877de9d1",
+      "email": "emma@aforo.example",
+      "displayName": "Emma Wilson",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "liam": {
+      "id": "255cc012-1058-56bd-b5ff-c381486e5c50",
+      "email": "liam@aforo.example",
+      "displayName": "Liam Chen",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "sofia": {
+      "id": "fc8876fc-5213-532d-846e-c96069a43753",
+      "email": "sofia@aforo.example",
+      "displayName": "Sofía Mendoza",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "valentina": {
+      "id": "77a3425f-4666-57a9-94f4-72c0a728c8ee",
+      "email": "valentina@aforo.example",
+      "displayName": "Valentina Rojas",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "santiago": {
+      "id": "63fac6d3-5fb2-5153-9331-65fca0dabb2c",
+      "email": "santiago@aforo.example",
+      "displayName": "Santiago Flores",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "isabella": {
+      "id": "83570646-0da1-5ddd-a33e-22c2bb258bf4",
+      "email": "isabella@aforo.example",
+      "displayName": "Isabella Torres",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "olivia": {
+      "id": "fe9ac533-2ed0-502c-8220-40d18c64887d",
+      "email": "olivia@aforo.example",
+      "displayName": "Olivia Martin",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    },
+    "eve": {
+      "id": "c2141098-0089-5fe5-b6f7-6c5a789c6b09",
+      "email": "eve@aforo.example",
+      "displayName": "=HYPERLINK(\"http://evil.example\")",
+      "roles": {
+        "northwind": "member",
+        "ateneo-andino": "member",
+        "casa-del-taller": "member"
+      }
+    }
+  },
+  "orgs": {
+    "northwind": {
+      "id": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "slug": "northwind",
+      "name": "Northwind Learning",
+      "locale": "en"
+    },
+    "ateneo-andino": {
+      "id": "f1b7778d-b94c-573d-8750-605d007ae647",
+      "slug": "ateneo-andino",
+      "name": "Ateneo Andino",
+      "locale": "es"
+    },
+    "casa-del-taller": {
+      "id": "42d0099e-8156-5656-bdf9-f2a8e408948a",
+      "slug": "casa-del-taller",
+      "name": "Casa del Taller",
+      "locale": "es"
+    }
+  },
+  "venues": {
+    "nw-hall": {
+      "id": "5c5980fc-f034-5033-8192-55b686085fc5",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "name": "Northwind Hall",
+      "timezone": "America/Toronto"
+    },
+    "nw-lab": {
+      "id": "60392f20-5c86-58f2-9eb1-74898fd02ed9",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "name": "Northwind Lab",
+      "timezone": "America/Toronto"
+    },
+    "aa-auditorio": {
+      "id": "91ceb71d-0825-536c-a2f9-cbcac66e1849",
+      "orgId": "f1b7778d-b94c-573d-8750-605d007ae647",
+      "name": "Auditorio Central",
+      "timezone": "America/Lima"
+    },
+    "aa-sala": {
+      "id": "247dd138-3924-558d-bb2b-aae27a4fbd8e",
+      "orgId": "f1b7778d-b94c-573d-8750-605d007ae647",
+      "name": "Sala Miraflores",
+      "timezone": "America/Lima"
+    },
+    "ct-madrid": {
+      "id": "2ca342a9-249a-551d-8e3d-b3df5a4669ab",
+      "orgId": "42d0099e-8156-5656-bdf9-f2a8e408948a",
+      "name": "Taller Lavapiés",
+      "timezone": "Europe/Madrid"
+    },
+    "ct-lima": {
+      "id": "9248f901-f031-50be-a58b-310736c625e8",
+      "orgId": "42d0099e-8156-5656-bdf9-f2a8e408948a",
+      "name": "Taller Barranco",
+      "timezone": "America/Lima"
+    }
+  },
+  "events": {
+    "northwindOpen": {
+      "id": "9cf1602c-0b2c-5d8e-850c-e56e465f0a54",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "5c5980fc-f034-5033-8192-55b686085fc5",
+      "title": "Intro to API Design #9",
+      "start": "2027-03-12T14:00:00Z",
+      "end": "2027-03-12T16:00:00Z",
+      "capacity": 24,
+      "waitlistEnabled": false,
+      "status": "published",
+      "seatsTaken": 12,
+      "waitlistTaken": 0,
+      "csvRows": 5
+    },
+    "northwindOpenWaitlist": {
+      "id": "81f30e58-7d5e-5531-a45d-a22a89c7f404",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "5c5980fc-f034-5033-8192-55b686085fc5",
+      "title": "Observability 101 #13",
+      "start": "2027-03-10T14:00:00Z",
+      "end": "2027-03-10T16:00:00Z",
+      "capacity": 20,
+      "waitlistEnabled": true,
+      "status": "published",
+      "seatsTaken": 9,
+      "waitlistTaken": 0,
+      "csvRows": 7
+    },
+    "northwindFull": {
+      "id": "9cb307b4-46ce-5774-99f6-76b50b4d199d",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "5c5980fc-f034-5033-8192-55b686085fc5",
+      "title": "Intro to API Design #1",
+      "start": "2027-03-03T14:00:00Z",
+      "end": "2027-03-03T16:00:00Z",
+      "capacity": 8,
+      "waitlistEnabled": false,
+      "status": "published",
+      "seatsTaken": 8,
+      "waitlistTaken": 0,
+      "csvRows": 5
+    },
+    "northwindWaitlist": {
+      "id": "088ea97d-5e69-5d85-84ee-8638fce45e52",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "60392f20-5c86-58f2-9eb1-74898fd02ed9",
+      "title": "Data Modeling #4",
+      "start": "2027-03-06T20:00:00Z",
+      "end": "2027-03-06T22:00:00Z",
+      "capacity": 10,
+      "waitlistEnabled": true,
+      "status": "published",
+      "seatsTaken": 10,
+      "waitlistTaken": 4,
+      "csvRows": 6
+    },
+    "northwindDraft": {
+      "id": "6ab45d5f-31fd-505b-9344-c16bcb85b49b",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "5c5980fc-f034-5033-8192-55b686085fc5",
+      "title": "Team Topologies #7",
+      "start": "2027-03-09T18:00:00Z",
+      "end": "2027-03-09T20:00:00Z",
+      "capacity": 20,
+      "waitlistEnabled": false,
+      "status": "draft",
+      "seatsTaken": 0,
+      "waitlistTaken": 0,
+      "csvRows": 0
+    },
+    "northwindCancelled": {
+      "id": "cb0e22b8-6031-5865-a534-65852ca02248",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "60392f20-5c86-58f2-9eb1-74898fd02ed9",
+      "title": "Secure by Default #6",
+      "start": "2027-03-06T16:00:00Z",
+      "end": "2027-03-06T18:00:00Z",
+      "capacity": 16,
+      "waitlistEnabled": false,
+      "status": "cancelled",
+      "seatsTaken": 0,
+      "waitlistTaken": 0,
+      "csvRows": 0
+    },
+    "northwindFinished": {
+      "id": "fee44893-67be-570b-8bf2-8bfa6ae801a2",
+      "orgId": "a35371ea-7ea7-5fdc-8683-300fcba5912f",
+      "venueId": "60392f20-5c86-58f2-9eb1-74898fd02ed9",
+      "title": "Testing Under Pressure #10",
+      "start": "2027-02-17T16:00:00Z",
+      "end": "2027-02-17T18:00:00Z",
+      "capacity": 30,
+      "waitlistEnabled": true,
+      "status": "finished",
+      "seatsTaken": 9,
+      "waitlistTaken": 0,
+      "csvRows": 7
+    },
+    "ateneoOpen": {
+      "id": "13ef995a-3d5f-5aa3-82e5-4455230e9bca",
+      "orgId": "f1b7778d-b94c-573d-8750-605d007ae647",
+      "venueId": "247dd138-3924-558d-bb2b-aae27a4fbd8e",
+      "title": "Cocina peruana #8",
+      "start": "2027-03-08T20:00:00Z",
+      "end": "2027-03-08T22:00:00Z",
+      "capacity": 40,
+      "waitlistEnabled": false,
+      "status": "published",
+      "seatsTaken": 11,
+      "waitlistTaken": 0,
+      "csvRows": 5
+    }
+  },
+  "webhooks": {
+    "northwind": "02cf46f5-8079-5904-aa93-ed83a3ead708",
+    "ateneo-andino": "5d170310-8689-55a3-8099-b51d82105f56"
+  },
+  "memberVisibleEventCount": {
+    "northwind": 18,
+    "ateneo-andino": 19,
+    "casa-del-taller": 19
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qa-results.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "runner",
+    "runner_version",
+    "suite",
+    "catalog",
+    "sut",
+    "env",
+    "bugs_active",
+    "duration_s",
+    "scenarios"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "qa-results.v1"
+    },
+    "runner": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "runner_version": {
+      "type": "string"
+    },
+    "suite": {
+      "const": "l42"
+    },
+    "catalog": {
+      "type": "string"
+    },
+    "sut": {
+      "type": "object",
+      "required": [
+        "api",
+        "web"
+      ],
+      "properties": {
+        "api": {
+          "type": "string"
+        },
+        "web": {
+          "type": "string"
+        }
+      }
+    },
+    "env": {
+      "type": "object"
+    },
+    "bugs_active": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^B[0-9]{2}$"
+      }
+    },
+    "duration_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "duration_ms",
+          "retries",
+          "browser"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "skipped",
+              "not-run"
+            ]
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "browser": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

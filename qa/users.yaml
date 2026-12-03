@@ -1,0 +1,10 @@
+schema: qa-users.v1
+# Role -> seed user (r1-aforo-spec seed-v1, password in the seed; synthetic data only).
+northwind:
+  owner: ava
+  staff: noah
+  member: emma
+ateneo-andino:
+  owner: lucia
+  staff: mateo
+  member: emma

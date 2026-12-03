@@ -1,0 +1,102 @@
+schema: qa-bugs.v1
+bugs:
+  - id: B01
+    rule: RN-04
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "booking without a lock oversells under a race"
+  - id: B02
+    rule: RN-05
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "the idempotency key ignores the request body"
+  - id: B03
+    rule: RN-06
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "cancelling does not promote the waitlist"
+  - id: B04
+    rule: RN-07
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "a member can cancel inside the closed window"
+  - id: B05
+    rule: RN-11
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "another organization's resource returns 403 instead of 404"
+  - id: B06
+    rule: RN-09
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "If-Match is ignored"
+  - id: B07
+    rule: RN-02
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "the cursor repeats the last item"
+  - id: B08
+    rule: RN-13
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "the CSV does not escape a leading ="
+  - id: B09
+    rule: RN-17
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "Retry-After is missing on 429"
+  - id: B10
+    rule: RN-15
+    layer_expected: api
+    switch: AFORO_QA_BUGS
+    description: "the webhook is sent without the v1 signature"
+  - id: B11
+    rule: RN-01
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "the Book button is enabled on a draft event"
+  - id: B12
+    rule: RN-03
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "seats left do not refresh (availability keeps the previous value)"
+  - id: B13
+    rule: RN-06
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "the waitlist position is shown off by one"
+  - id: B14
+    rule: RN-09
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "no conflict dialog on 412"
+  - id: B15
+    rule: RN-05
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "a double click sends two different Idempotency-Keys"
+  - id: B16
+    rule: RN-12
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "event times in UTC instead of the venue timezone"
+  - id: B17
+    rule: A11Y
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "the book button has no accessible name"
+  - id: B18
+    rule: A11Y
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "focus is lost after a booking problem"
+  - id: B19
+    rule: RN-14
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "the book label stays in English with es active"
+  - id: B20
+    rule: VISUAL
+    layer_expected: e2e
+    switch: VITE_QA_BUGS
+    description: "the header is shifted 4 px"

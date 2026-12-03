@@ -1,0 +1,323 @@
+schema: qa-catalog.v1
+version: 1.0.0
+scenarios:
+  - id: E2E-001
+    title: "a seed member signs in and lands on the agenda"
+    rules: ["RN-10"]
+    layer: "e2e"
+    tags: ["auth"]
+    steps: "sign in as emma; agenda is current page"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-002
+    title: "a wrong password shows the invalid-credentials problem"
+    rules: ["RN-14"]
+    layer: "e2e"
+    tags: ["auth"]
+    steps: "wrong password; problem alert invalid-credentials"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-003
+    title: "a new visitor registers and is signed in"
+    rules: ["RN-10"]
+    layer: "e2e"
+    tags: ["auth"]
+    steps: "register Grace Hopper; signed in"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-004
+    title: "registering a taken email shows the email-taken problem"
+    rules: ["RN-14"]
+    layer: "e2e"
+    tags: ["auth"]
+    steps: "register emma's email; email-taken problem"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-005
+    title: "filtering by venue and text narrows the agenda"
+    rules: ["RN-02"]
+    layer: "e2e"
+    tags: ["agenda"]
+    steps: "filter by venue and text; empty state; clear"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-006
+    title: "a date range keeps only events that start inside it"
+    rules: ["RN-02"]
+    layer: "e2e"
+    tags: ["agenda"]
+    steps: "apply date range; every start inside"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-007
+    title: "cursor paging loads every event once, in start order"
+    rules: ["RN-02"]
+    layer: "e2e"
+    tags: ["agenda"]
+    steps: "load more until done; unique ids sorted by start"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-008
+    title: "the event detail shows the seed availability"
+    rules: ["RN-03"]
+    layer: "e2e"
+    tags: ["event"]
+    steps: "open event; capacity, taken, available match seed"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-009
+    title: "availability is polled every 10 s with If-None-Match"
+    rules: ["RN-03"]
+    layer: "e2e"
+    tags: ["event"]
+    steps: "fixed clock; tick 10 s; conditional GET gets 304"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-010
+    title: "booking sends a client-generated Idempotency-Key and confirms"
+    rules: ["RN-05"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "book 2 seats; UUID key; 201 confirmed"
+    origin: "aforo-e2e"
+    detects: ["B15"]
+  - id: E2E-011
+    title: "a retry after a network failure reuses the same Idempotency-Key"
+    rules: ["RN-05"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "abort first POST; retry reuses key"
+    origin: "aforo-e2e"
+    detects: ["B15"]
+  - id: E2E-012
+    title: "a full event without waitlist cannot be booked"
+    rules: ["RN-04"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "full event; book disabled; not-bookable notice"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-013
+    title: "joining the waitlist of a full event returns a waitlisted booking"
+    rules: ["RN-06"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "join waitlist; waitlist count +1"
+    origin: "aforo-e2e"
+    detects: ["B13"]
+  - id: E2E-014
+    title: "a member cancels an own booking from My bookings"
+    rules: ["RN-07"]
+    layer: "e2e"
+    tags: ["bookings"]
+    steps: "cancel own booking; alertdialog; toast"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-015
+    title: "navigation follows the role in the current organization"
+    rules: ["RN-11"]
+    layer: "e2e"
+    tags: ["roles"]
+    steps: "member nav; audit forbidden; staff nav"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-016
+    title: "staff checks in a confirmed attendee inside the window"
+    rules: ["RN-08"]
+    layer: "e2e"
+    tags: ["staff"]
+    steps: "publish event +15 min; check in attendee"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-017
+    title: "the attendee CSV downloads unchanged and neutralizes formulas"
+    rules: ["RN-13"]
+    layer: "e2e"
+    tags: ["staff"]
+    steps: "download CSV; header, CRLF, quoted formula"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-018
+    title: "the owner creates a venue"
+    rules: ["RN-12"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "create venue in America/Toronto"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-019
+    title: "the owner creates a draft event and publishes it"
+    rules: ["RN-01"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "create draft; publish; visible in agenda"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-020
+    title: "the owner cancels an event after confirming"
+    rules: ["RN-12"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "cancel event; API status cancelled"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-021
+    title: "a new webhook shows its signing secret exactly once"
+    rules: ["RN-15"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "create webhook; whsec once; gone after reload"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-022
+    title: "deliveries of a webhook are listed and can be redelivered"
+    rules: ["RN-15"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "list deliveries; redeliver; attempts grow"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-023
+    title: "the audit log records a booking with its resource id"
+    rules: ["RN-16"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "filter booking.create; resource and actor"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-024
+    title: "switching to Spanish translates the UI and persists"
+    rules: ["RN-14"]
+    layer: "e2e"
+    tags: ["shell"]
+    steps: "switch to es; lang, nav, problem in Spanish"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-025
+    title: "switching organization shows only that tenant's events"
+    rules: ["RN-11"]
+    layer: "e2e"
+    tags: ["shell"]
+    steps: "switch org; tenant events only"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-026
+    title: "the theme toggle switches light and dark and persists"
+    rules: ["A11Y"]
+    layer: "e2e"
+    tags: ["shell"]
+    steps: "toggle theme; persists across reload"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-027
+    title: "the login form and skip link work with the keyboard only"
+    rules: ["A11Y"]
+    layer: "e2e"
+    tags: ["a11y"]
+    steps: "skip link; keyboard login; visible focus"
+    origin: "aforo-e2e"
+    detects: []
+  - id: E2E-028
+    title: "key pages have no serious or critical axe violations in light and dark"
+    rules: ["A11Y"]
+    layer: "e2e"
+    tags: ["a11y"]
+    steps: "axe on login + 7 owner pages, light and dark"
+    origin: "aforo-e2e"
+    detects: []
+  - id: R7-001
+    title: "keyboard-only booking, and a draft event cannot be booked"
+    rules: ["RN-01", "A11Y"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "tab to book; confirm with keyboard; draft book disabled"
+    origin: "r7"
+    detects: ["B11"]
+  - id: R7-002
+    title: "focus stays in the booking dialog on the 409 event-full problem"
+    rules: ["RN-04", "A11Y"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "gated 409; focus moved to Cancel while sending; focus kept after the problem"
+    origin: "r7"
+    detects: ["B18"]
+  - id: R7-003
+    title: "a failed availability poll shows the problem, and the next poll after recovery refreshes seats"
+    rules: ["RN-03"]
+    layer: "e2e"
+    tags: ["resilience"]
+    steps: "availability 503 on poll; problem alert; next poll after recovery updates seats"
+    origin: "r7"
+    detects: ["B12"]
+  - id: R7-004
+    title: "editing a stale event shows the 412 conflict view"
+    rules: ["RN-09"]
+    layer: "e2e"
+    tags: ["owner"]
+    steps: "server PATCH with If-Match; stale form submit; conflict alert"
+    origin: "r7"
+    detects: ["B14"]
+  - id: R7-005
+    title: "a double click on a slow network sends one booking with one key"
+    rules: ["RN-05"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "delayed POST; double click; one request"
+    origin: "r7"
+    detects: ["B15"]
+  - id: R7-006
+    title: "switching to es translates the book button and sends Accept-Language es"
+    rules: ["RN-14"]
+    layer: "e2e"
+    tags: ["i18n"]
+    steps: "es active; book label Spanish; Accept-Language es"
+    origin: "r7"
+    detects: ["B19"]
+  - id: R7-007
+    title: "event times follow the venue time zone, Madrid vs Lima"
+    rules: ["RN-12"]
+    layer: "e2e"
+    tags: ["i18n"]
+    steps: "Madrid and Lima events; local times shown"
+    origin: "r7"
+    detects: ["B16"]
+  - id: R7-008
+    title: "the CSV export escapes a formula in a new attendee name"
+    rules: ["RN-13"]
+    layer: "e2e"
+    tags: ["staff"]
+    steps: "eve (=HYPERLINK name) rebooks; staff CSV row prefixes a quote"
+    origin: "r7"
+    detects: []
+  - id: R7-009
+    title: "visual regression on 4 screens at 3 sizes"
+    rules: ["VISUAL"]
+    layer: "e2e"
+    tags: ["visual"]
+    steps: "agenda, event, login, my bookings; 3 viewports; pixel diff"
+    origin: "r7"
+    detects: ["B20"]
+  - id: R7-010
+    title: "the dark-mode event page has an accessible book button"
+    rules: ["A11Y"]
+    layer: "e2e"
+    tags: ["a11y"]
+    steps: "dark scheme; axe on event; book button name"
+    origin: "r7"
+    detects: ["B17"]
+  - id: R7-011
+    title: "a session that expires mid-booking signs in again without a double booking"
+    rules: ["RN-10"]
+    layer: "e2e"
+    tags: ["auth"]
+    steps: "forged 401 on POST; re-auth; one booking"
+    origin: "r7"
+    detects: []
+  - id: R7-012
+    title: "the waitlist position is correct after a promotion"
+    rules: ["RN-06"]
+    layer: "e2e"
+    tags: ["booking"]
+    steps: "cancel eve's 2 seats (promotes FIFO); sofia joins; position = waitlisted + 1"
+    origin: "r7"
+    detects: ["B13"]

@@ -1,0 +1,9 @@
+# Byte-for-byte copy of L42 (Trysac/l42-qa-lab-playwright-cypress) tag v1.0.0, commit 38af3ea8f46f853f52eb3e387675761107e71061.
+# Checked by VerifyQaSourceTest. Format: sha256  path
+9e3557d94699df491f85c7bb47f3ba02bcc060d1bc3ee06d9739d2f5598a45ad  qa/catalog.yaml
+e5568e1fd7ea1a331d9ecdd64608faed041a295f61fff26cd5c8bdb780ee83e2  qa/bugs.yaml
+9d0d8bad4321dc2eabd1f77ab8bd0f85ed1f0eb0259c7395884cb3a1ee06a0a7  qa/users.yaml
+592fdf0664c71e89d67de3f28af10d8bd811e3be0b932997c1f4ea36f6503bc2  qa/schemas/qa-catalog.v1.schema.json
+a45bc0fcf4927941e1cdc9341dce852e1cb25ee4979ace1f1bb7e6e655336f7c  qa/schemas/qa-results.v1.schema.json
+c441237fe971b84e4182bcc5ec96458161ec9135f749ef6d6bb1984112cdace2  qa/schemas/qa-scoreboard.v1.schema.json
+484d14cade6ee329317ab4febb9521211cc001640005eedb73d146ed73d9c56e  qa/l42/scoreboard.json

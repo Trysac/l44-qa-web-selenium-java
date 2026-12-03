@@ -17,3 +17,15 @@
   `org.openqa.selenium.bidi.*` in Selenium 4.54.
 - **Write Java regex literals with an editor, not a shell heredoc.** Escaping through sed/python heredocs
   dropped a backslash: `"\\."` became `"\."`, an illegal-escape compile error.
+- **Aforo lists bookings per event.** `GET /orgs/{org}/events/{event}/bookings?limit=100`; the org-level path
+  is a 404.
+- **WebDriver BiDi exposes no request body.** Check what the page sent through the API state, not the request.
+- **No clock control in Selenium 4.54.** Wait for real polls with a bounded wait; use CDP
+  `Emulation.setEmulatedMedia` and `setDeviceMetricsOverride` for color scheme and viewport (ADR-0008).
+- **Don't overload a wait on `BooleanSupplier` and `Supplier<T>` → use distinct names** (`until`, `await`);
+  lambdas become ambiguous.
+- **After logout, wait for `/login` and the form before logging in again.** Otherwise the old navigation
+  races the new login.
+- **Remove a BiDi intercept as soon as its rules are spent.** ChromeDriver serialises a session's commands: a
+  classic navigation that waits on a held document request blocks the `continueRequest` that would free it, and
+  the session deadlocks until timeout.

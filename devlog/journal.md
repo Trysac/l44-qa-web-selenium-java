@@ -10,3 +10,6 @@
 - T3: DriverFactory (BiDi, headless, 1280x720, per-scenario downloads), NetworkTap and ConsoleErrors over BiDi,
   Ui waits by data-testid, LoginPage and EventPage, generated TestId (101 ids), Seed and AforoApi, defect guard
   with qa-results suppression. SUT up (L01 :24480, L09 v1.0.5 :24473); smoke e2e green; `make ci` 67 tests.
+- T4: 40 scenarios (E2E-001..028, R7-001..012) in nine classes; VerifyCatalogTest in `make ci` (68 tests).
+  Control e2e 40/40 passed in 217 s. ADR-0008 (real clock, CDP emulation). R7-011 reload deadlock fixed by
+  removing spent BiDi intercepts. Visual baselines for R7-009 at three sizes.

@@ -2,7 +2,11 @@ package dev.trysac.qa.components;
 
 import dev.trysac.qa.config.QaConfig;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -28,6 +32,11 @@ public final class Ui {
   /** A CSS locator for one contract test id. */
   public static By id(String testId) {
     return By.cssSelector("[data-testid=\"" + testId + "\"]");
+  }
+
+  /** A CSS locator for a test id narrowed by an attribute, e.g. a row of one booking. */
+  public static By id(String testId, String attribute, String value) {
+    return By.cssSelector("[data-testid=\"" + testId + "\"][" + attribute + "=\"" + value + "\"]");
   }
 
   /** A wait on any driver with the default timeout. */
@@ -96,6 +105,109 @@ public final class Ui {
     return (String)
         ((JavascriptExecutor) driver)
             .executeScript("return document.activeElement?.getAttribute('data-testid') ?? null;");
+  }
+
+  /** Waits until the located element is visible and returns it. */
+  public WebElement visible(By by) {
+    return waitFor(driver).until(ExpectedConditions.visibilityOfElementLocated(by));
+  }
+
+  /** Waits until no element with the test id is displayed (absent or hidden). */
+  public void hidden(String testId) {
+    waitFor(driver).until(ExpectedConditions.invisibilityOfElementLocated(id(testId)));
+  }
+
+  /** The elements with the test id, without waiting. */
+  public List<WebElement> all(String testId) {
+    return driver.findElements(id(testId));
+  }
+
+  /** The number of elements with the test id, without waiting. */
+  public int count(String testId) {
+    return all(testId).size();
+  }
+
+  /** Waits until exactly {@code n} elements carry the test id. */
+  public void countIs(String testId, int n) {
+    waitFor(driver)
+        .withMessage(() -> testId + " count != " + n + " (" + count(testId) + ")")
+        .until(d -> count(testId) == n);
+  }
+
+  /** One attribute of every element with the test id, in document order. */
+  public List<String> attrs(String testId, String name) {
+    List<String> out = new ArrayList<>();
+    for (WebElement e : all(testId)) {
+      String v = e.getDomAttribute(name);
+      out.add(v == null ? "" : v);
+    }
+    return out;
+  }
+
+  /** Waits until the element's text contains {@code text}. */
+  public void textContains(By by, String text) {
+    waitFor(driver)
+        .withMessage(() -> by + " text does not contain " + text)
+        .until(d -> {
+          var found = d.findElements(by);
+          return !found.isEmpty() && found.get(0).getText().contains(text);
+        });
+  }
+
+  /** Waits until the located element's attribute equals the value. */
+  public void attributeIs(By by, String name, String value) {
+    waitFor(driver)
+        .withMessage(() -> by + " [" + name + "] != " + value)
+        .until(d -> {
+          var found = d.findElements(by);
+          return !found.isEmpty() && Objects.equals(found.get(0).getDomAttribute(name), value);
+        });
+  }
+
+  /** Waits for a condition the page cannot express as a locator. */
+  public void until(String what, BooleanSupplier condition) {
+    until(what, TIMEOUT, condition);
+  }
+
+  /** Waits for a condition with a custom timeout (real-time polls, deliveries). */
+  public void until(String what, Duration timeout, BooleanSupplier condition) {
+    new WebDriverWait(driver, timeout).withMessage(() -> what).until(d -> condition.getAsBoolean());
+  }
+
+  /** Waits until {@code value} returns non-null and returns it. */
+  public <T> T await(String what, Supplier<T> value) {
+    return await(what, TIMEOUT, value);
+  }
+
+  /** {@link #await(String, Supplier)} with a custom timeout. */
+  public <T> T await(String what, Duration timeout, Supplier<T> value) {
+    return new WebDriverWait(driver, timeout).withMessage(() -> what).until(d -> value.get());
+  }
+
+  /** Runs a script in the page and returns its result. */
+  public Object js(String script, Object... args) {
+    return ((JavascriptExecutor) driver).executeScript(script, args);
+  }
+
+  /**
+   * Sets an input's value the way a user edit does, for controls whose typed format depends on the
+   * browser locale ({@code date}, {@code datetime-local}): the native value setter plus an {@code
+   * input} event, so React sees the change.
+   */
+  public void setValue(String testId, String value) {
+    js(
+        "const el = arguments[0];"
+            + "const proto = Object.getPrototypeOf(el);"
+            + "Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, arguments[1]);"
+            + "el.dispatchEvent(new Event('input', {bubbles: true}));"
+            + "el.dispatchEvent(new Event('change', {bubbles: true}));",
+        visible(testId),
+        value);
+  }
+
+  /** Reloads the page. */
+  public void reload() {
+    driver.navigate().refresh();
   }
 
   private static String attr(WebDriver d, String testId, String name) {

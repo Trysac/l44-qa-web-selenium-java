@@ -16,6 +16,13 @@ class SeedTest {
     assertThat(Seed.org(ava.orgs().get(0)).slug()).isEqualTo(ava.orgs().get(0));
     assertThat(Seed.event("northwindFull").capacity()).isPositive();
     assertThat(Seed.password()).isNotBlank();
+    Seed.Event open = Seed.event("northwindOpen");
+    assertThat(open.startText()).startsWith("2027-03-12");
+    assertThat(open.start()).isEqualTo(java.time.Instant.parse(open.startText()));
+    assertThat(open.csvRows()).isPositive();
+    assertThat(open.venueId()).isNotBlank();
+    assertThat(Seed.memberVisibleEventCount("northwind")).isPositive();
+    assertThat(Seed.webhook("northwind")).hasSize(36);
   }
 
   @Test

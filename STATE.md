@@ -1,7 +1,7 @@
 # QA web with Selenium (Java) — state
 
 Last update: 2026-12-03
-Phase: F2 — Build (T1–T3 done; T4 next)
+Phase: F2 — Build (T1–T4 done; T5 next)
 
 ## Waiting on Miguel
 
@@ -13,7 +13,7 @@ none
 
 ## Next step
 
-- T4: the 40 catalogue scenarios in `dev.trysac.qa.steps`; R8 (>= 38/40 pass, 0 fail) on the control build.
+- T5: benchmark control + B11–B20 with `bench.mjs`, scoreboard vs L42, `docs/selenium-vs-playwright.md`.
 
 ## Blocks
 

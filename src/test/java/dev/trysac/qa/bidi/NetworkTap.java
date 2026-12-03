@@ -26,6 +26,7 @@ import org.openqa.selenium.bidi.network.ContinueRequestParameters;
 import org.openqa.selenium.bidi.network.Header;
 import org.openqa.selenium.bidi.network.InterceptPhase;
 import org.openqa.selenium.bidi.network.ProvideResponseParameters;
+import org.openqa.selenium.bidi.network.ResponseDetails;
 
 /**
  * WebDriver BiDi network module: records every request the page sends and, once a rule is added,
@@ -55,6 +56,13 @@ public final class NetworkTap implements AutoCloseable {
       }
     }
 
+    public Optional<String> header(String name) {
+      return Optional.ofNullable(headers.get(name.toLowerCase(Locale.ROOT)));
+    }
+  }
+
+  /** A completed response, keyed by its request, with lower-cased header names. */
+  public record Response(Request request, int status, Map<String, String> headers) {
     public Optional<String> header(String name) {
       return Optional.ofNullable(headers.get(name.toLowerCase(Locale.ROOT)));
     }
@@ -145,23 +153,39 @@ public final class NetworkTap implements AutoCloseable {
   private final Network network;
   private final ExecutorService workers = Executors.newVirtualThreadPerTaskExecutor();
   private final List<Request> requests = new CopyOnWriteArrayList<>();
+  private final List<Response> responses = new CopyOnWriteArrayList<>();
   private final List<Rule> rules = new CopyOnWriteArrayList<>();
   private final List<Gate> gates = new CopyOnWriteArrayList<>();
   private volatile boolean intercepting;
+  private String interceptId;
 
   public NetworkTap(WebDriver driver) {
     network = new Network(driver);
     network.onBeforeRequestSent(this::onRequest);
+    network.onResponseCompleted(this::onResponse);
+  }
+
+  private static Map<String, String> headers(List<Header> list) {
+    Map<String, String> headers = new LinkedHashMap<>();
+    for (Header h : list) {
+      headers.put(h.getName().toLowerCase(Locale.ROOT), h.getValue().getValue());
+    }
+    return Map.copyOf(headers);
+  }
+
+  private static Request request(org.openqa.selenium.bidi.network.RequestData data) {
+    return new Request(
+        data.getRequestId(), data.getMethod(), data.getUrl(), headers(data.getHeaders()));
+  }
+
+  private void onResponse(ResponseDetails event) {
+    var data = event.getResponseData();
+    responses.add(
+        new Response(request(event.getRequest()), data.getStatus(), headers(data.getHeaders())));
   }
 
   private void onRequest(BeforeRequestSent event) {
-    var data = event.getRequest();
-    Map<String, String> headers = new LinkedHashMap<>();
-    for (Header h : data.getHeaders()) {
-      headers.put(h.getName().toLowerCase(Locale.ROOT), h.getValue().getValue());
-    }
-    Request request =
-        new Request(data.getRequestId(), data.getMethod(), data.getUrl(), Map.copyOf(headers));
+    Request request = request(event.getRequest());
     requests.add(request);
     if (!event.isBlocked()) {
       return;
@@ -175,7 +199,21 @@ public final class NetworkTap implements AutoCloseable {
       }
     }
     Handler chosen = handler;
-    workers.execute(() -> chosen.handle(held));
+    workers.execute(() -> {
+      chosen.handle(held);
+      releaseWhenSpent();
+    });
+  }
+
+  /**
+   * Removes the intercept once every rule is spent. ChromeDriver runs a session's commands one at a
+   * time, so a held document request during a classic navigation would deadlock the session.
+   */
+  private synchronized void releaseWhenSpent() {
+    if (intercepting && rules.stream().allMatch(r -> r.left().get() == 0)) {
+      network.removeIntercept(interceptId);
+      intercepting = false;
+    }
   }
 
   /** Applies {@code handler} to every matching request from now on. */
@@ -191,7 +229,8 @@ public final class NetworkTap implements AutoCloseable {
   private synchronized NetworkTap add(Predicate<Request> match, Handler handler, int times) {
     rules.add(new Rule(match, handler, new AtomicInteger(times)));
     if (!intercepting) {
-      network.addIntercept(new AddInterceptParameters(InterceptPhase.BEFORE_REQUEST_SENT));
+      interceptId =
+          network.addIntercept(new AddInterceptParameters(InterceptPhase.BEFORE_REQUEST_SENT));
       intercepting = true;
     }
     return this;
@@ -209,6 +248,17 @@ public final class NetworkTap implements AutoCloseable {
     List<Request> out = new ArrayList<>();
     for (Request r : requests) {
       if (match.test(r)) {
+        out.add(r);
+      }
+    }
+    return out;
+  }
+
+  /** Responses completed so far whose request matches. */
+  public List<Response> responses(Predicate<Request> match) {
+    List<Response> out = new ArrayList<>();
+    for (Response r : responses) {
+      if (match.test(r.request())) {
         out.add(r);
       }
     }

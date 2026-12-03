@@ -40,9 +40,14 @@ public final class Seed {
     return ROOT.get("password").asString();
   }
 
-  /** Number of events a member sees on the agenda. */
-  public static int memberVisibleEventCount() {
-    return ROOT.get("memberVisibleEventCount").asInt();
+  /** Number of events a member sees on the agenda of one organization. */
+  public static int memberVisibleEventCount(String orgSlug) {
+    return require("memberVisibleEventCount", orgSlug).asInt();
+  }
+
+  /** The id of the seeded webhook of an organization. */
+  public static String webhook(String orgSlug) {
+    return require("webhooks", orgSlug).asString();
   }
 
   /** A seed user by key, such as {@code ava}. */
@@ -76,11 +81,16 @@ public final class Seed {
     return new Event(
         e.get("id").asString(),
         e.get("orgId").asString(),
+        e.get("venueId").asString(),
         e.get("title").asString(),
+        Instant.parse(e.get("start").asString()),
+        e.get("start").asString(),
         e.get("capacity").asInt(),
         e.get("seatsTaken").asInt(),
         e.get("waitlistTaken").asInt(),
-        e.get("status").asString());
+        e.get("status").asString(),
+        e.get("waitlistEnabled").asBoolean(),
+        e.get("csvRows").asInt());
   }
 
   private static JsonNode require(String group, String key) {
@@ -100,12 +110,20 @@ public final class Seed {
 
   public record Venue(String id, String orgId, String timezone) {}
 
+  /**
+   * @param startText the start exactly as the seed spells it (the web echoes it in data-start)
+   */
   public record Event(
       String id,
       String orgId,
+      String venueId,
       String title,
+      Instant start,
+      String startText,
       int capacity,
       int seatsTaken,
       int waitlistTaken,
-      String status) {}
+      String status,
+      boolean waitlistEnabled,
+      int csvRows) {}
 }

@@ -9,7 +9,7 @@
 // L01, L09 and r1-aforo-spec are read, never modified.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { javaHome } from "./jdk.mjs";
 import { join, resolve, sep } from "node:path";
 
 const ROOT = process.cwd();
@@ -20,7 +20,7 @@ const L09 = join(SUT, "l09");
 const JAR = resolve(
   process.env.L01_JAR ?? join(ROOT, "../l01-ref-api-spring-boot/build/libs/l01-ref-api-spring-boot-1.1.0.jar"),
 );
-const JAVA = process.env.JAVA ?? join(homedir(), ".jdks/corretto-25.0.3/bin", process.platform === "win32" ? "java.exe" : "java");
+const JAVA = process.env.JAVA ?? join(javaHome() ?? "", "bin", process.platform === "win32" ? "java.exe" : "java");
 const API_PORT = 24480;
 const WEB_PORT = 24473;
 const API = `http://127.0.0.1:${API_PORT}`;

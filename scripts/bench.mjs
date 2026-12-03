@@ -6,8 +6,8 @@
 //   node scripts/bench.mjs [B11 B12 ...]
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
+import { javaHome } from "./jdk.mjs";
 
 const RUNNER = "selenium";
 const CMD = `${process.platform === "win32" ? ".\\mvnw.cmd" : "./mvnw"} -B -Pe2e test`;
@@ -20,10 +20,7 @@ for (const b of picked) {
   }
 }
 const runs = ["control", ...(picked.length ? picked : ALL)];
-const base = { ...process.env };
-if (!base.JAVA_HOME && existsSync(join(homedir(), ".jdks", "corretto-25.0.3"))) {
-  base.JAVA_HOME = join(homedir(), ".jdks", "corretto-25.0.3");
-}
+const base = { ...process.env, JAVA_HOME: javaHome() };
 
 function sh(cmd, env) {
   return spawnSync(cmd, { stdio: "inherit", shell: true, env: { ...base, ...env } }).status ?? 1;

@@ -3,19 +3,14 @@
 // devlog/ci.jsonl with the measured duration, the first failed step and the Surefire test counts.
 import { execSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
+import { javaHome } from "./jdk.mjs";
 
 const target = process.argv[2] ?? "ci";
 const win = process.platform === "win32";
 // cmd.exe here does not search the current directory (NoDefaultCurrentDirectoryInExePath), so the path is explicit.
 const MVN = win ? ".\\mvnw.cmd -B" : "./mvnw -B";
-// ADR-0005: Corretto 25.0.3 until the pinned Temurin MSI is installed; JAVA_HOME always wins.
-const env = { ...process.env };
-if (!env.JAVA_HOME) {
-  const corretto = join(homedir(), ".jdks", "corretto-25.0.3");
-  if (existsSync(corretto)) env.JAVA_HOME = corretto;
-}
+const env = { ...process.env, JAVA_HOME: javaHome() };
 const tool = (main, args = "") => `${MVN} -q compile exec:java -Dexec.mainClass=dev.trysac.qa.tools.${main}${args ? ` "-Dexec.args=${args}"` : ""}`;
 
 /** @type {Record<string, {name: string, cmd: string}[]>} */

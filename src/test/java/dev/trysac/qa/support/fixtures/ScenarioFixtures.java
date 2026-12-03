@@ -7,7 +7,9 @@ import dev.trysac.qa.support.Scenario;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.ExtensionContext;
 
 /** Classes run only through the JUnit testkit (Surefire skips nested classes). */
 public final class ScenarioFixtures {
@@ -42,6 +44,22 @@ public final class ScenarioFixtures {
 
     @Test
     void hasNoScenario() {}
+  }
+
+  /** A run whose defect guard failed: nothing may be written. */
+  @ExtendWith({QaResultsExtension.class, Suppressed.Guard.class})
+  public static class Suppressed {
+    /** Stands in for the E2E defect guard. */
+    static final class Guard implements BeforeEachCallback {
+      @Override
+      public void beforeEach(ExtensionContext context) {
+        QaResultsExtension.suppressResults(context, "fixture guard mismatch");
+      }
+    }
+
+    @Test
+    @Scenario("R7-001")
+    void guardFails() {}
   }
 
   /** A second class, to check that results accumulate across classes. */

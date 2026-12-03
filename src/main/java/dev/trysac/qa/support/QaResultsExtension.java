@@ -44,6 +44,18 @@ public final class QaResultsExtension
     final Map<String, ScenarioResult> results = new ConcurrentHashMap<>();
   }
 
+  private static final String SUPPRESSED = "suppressed";
+
+  /**
+   * Stops the run from writing qa-results (SPEC R6): a run whose SUT build does not carry the
+   * expected defects must leave no file the scoreboard could score.
+   *
+   * @param reason printed instead of the results path
+   */
+  public static void suppressResults(ExtensionContext context, String reason) {
+    context.getRoot().getStore(NS).put(SUPPRESSED, reason);
+  }
+
   private static Recorder recorder(ExtensionContext context) {
     return context
         .getRoot()
@@ -102,6 +114,11 @@ public final class QaResultsExtension
 
   @Override
   public void afterAll(ExtensionContext context) {
+    String suppressed = context.getRoot().getStore(NS).get(SUPPRESSED, String.class);
+    if (suppressed != null) {
+      System.err.println("qa-results not written: " + suppressed);
+      return;
+    }
     Recorder rec = recorder(context);
     QaConfig config = QaConfig.fromEnvironment();
     Path qa = Path.of(context.getConfigurationParameter(QA_DIR).orElse("qa"));

@@ -57,4 +57,16 @@ class QaResultsExtensionTest {
     results.containerEvents().assertStatistics(stats -> stats.failed(1));
     assertThat(dir.resolve("selenium/bad/qa-results.json")).doesNotExist();
   }
+
+  @Test
+  void aSuppressedRunWritesNoResults(@TempDir Path dir) {
+    var results =
+        EngineTestKit.engine("junit-jupiter")
+            .configurationParameter(QaResultsExtension.RESULTS_DIR, dir.toString())
+            .configurationParameter(QaResultsExtension.RUN, "B11")
+            .selectors(selectClass(ScenarioFixtures.Suppressed.class))
+            .execute();
+    results.testEvents().assertStatistics(stats -> stats.succeeded(1));
+    assertThat(dir.resolve("selenium/B11/qa-results.json")).doesNotExist();
+  }
 }

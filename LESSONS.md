@@ -11,3 +11,9 @@
   `getSchema(SchemaLocation.of(file.toUri().toString()), node)`.
 - **Error Prone `SelfAssertion` is an error.** A fixture that must just pass cannot use
   `assertThat(1).isEqualTo(1)`; assert something real or leave the body empty.
+- **`URI.getPath()` is null for `data:`/`blob:` URLs.** Any BiDi network predicate that parses request URLs must
+  treat opaque URLs as an empty path, or the first inline image breaks every match.
+- **Selenium BiDi classes live in selenium-remote-driver.** No extra dependency is needed for
+  `org.openqa.selenium.bidi.*` in Selenium 4.54.
+- **Write Java regex literals with an editor, not a shell heredoc.** Escaping through sed/python heredocs
+  dropped a backslash: `"\\."` became `"\."`, an illegal-escape compile error.

@@ -6,3 +6,8 @@
 - **maven-wrapper-distribution has no `.sha512` on Central.** Verify the `.sha1`; pin the Maven zip with
   `distributionSha256Sum` so the wrapper checks every download.
 - **Error Prone on JDK 25 needs `.mvn/jvm.config`** with the `jdk.compiler` `--add-exports/--add-opens` lines.
+- **networknt json-schema-validator 3.x needs a base IRI for a relative `$id`.** The L42 schemas use
+  `"$id": "qa-results.v1"`; `getSchema(JsonNode)` throws `InvalidSchemaException`. Load with
+  `getSchema(SchemaLocation.of(file.toUri().toString()), node)`.
+- **Error Prone `SelfAssertion` is an error.** A fixture that must just pass cannot use
+  `assertThat(1).isEqualTo(1)`; assert something real or leave the body empty.

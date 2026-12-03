@@ -4,3 +4,6 @@
 - Adopted keystone v2.6.1 (frontend-ui). JDK: Temurin 25.0.5 MSI blocked on UAC; Corretto 25.0.3 in use.
 - Maven Wrapper 3.3.4 pinned to Maven 3.9.16 by SHA-256. Error Prone, Checkstyle bans, Spotless, JaCoCo gate.
 - SPEC R1–R10 and ADR-0001..0007. Framework in src/main so JaCoCo can gate it (ADR-0006).
+- Temurin 25.0.5 installed; the node scripts prefer it, Corretto stays as fallback.
+- T2 RED (cad6632) then GREEN: catalog, qa-results writer and JUnit extension, schema validation, catalogue
+  coverage check, image comparator, scoreboard (L42 aggregate.py port). `make ci` green, 52 tests, 95.8 %.

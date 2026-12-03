@@ -20,7 +20,7 @@ public final class ScenarioFixtures {
     @Test
     @Scenario("E2E-001")
     void passes() {
-      assertThat(1).isEqualTo(1);
+      assertThat("E2E-001").startsWith("E2E");
     }
 
     @Test

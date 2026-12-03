@@ -1,7 +1,7 @@
 # QA web with Selenium (Java) — state
 
 Last update: 2026-12-03
-Phase: F2 — Build (T1 in progress)
+Phase: F2 — Build (T1, T2 done; T3 next)
 
 ## Waiting on Miguel
 
@@ -13,7 +13,7 @@ none
 
 ## Next step
 
-- T2: catalog loader, results writer, verify-catalog, scoreboard.
+- T3: DriverFactory, BiDi network/console, Conditions, Page Components, API client, defect guard.
 
 ## Blocks
 

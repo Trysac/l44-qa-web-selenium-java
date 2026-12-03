@@ -10,8 +10,8 @@
 ## Decision
 | Tool | Version | Source / check |
 |---|---|---|
-| JDK (target) | Eclipse Temurin 25.0.5+2 (winget `EclipseAdoptium.Temurin.25.JDK` 25.0.5.102) | MSI SHA-256 `26599896b3fba3e3017c2e823a3fbb286a8a7b8a76f7dd05069e1a731f514513`, checked by winget |
-| JDK (in use) | Amazon Corretto 25.0.3 (`~/.jdks/corretto-25.0.3`, already on the PC) | Same LTS line; used until the Temurin MSI is approved |
+| JDK (in use) | Eclipse Temurin 25.0.5+2 (winget `EclipseAdoptium.Temurin.25.JDK` 25.0.5.102) | MSI SHA-256 `26599896b3fba3e3017c2e823a3fbb286a8a7b8a76f7dd05069e1a731f514513`, checked by winget |
+| JDK (fallback) | Amazon Corretto 25.0.3 (`~/.jdks/corretto-25.0.3`, already on the PC) | Same LTS line; `scripts/jdk.mjs` picks it only when Temurin is absent |
 | Maven | 3.9.16 through Maven Wrapper 3.3.4 (only-script) | Wrapper zip SHA-1 `640f7c39…eae56` matched Maven Central; Maven zip SHA-512 matched Central; the wrapper enforces SHA-256 `5af3b743…d89ce` |
 | Selenium | 4.54.0 | Maven Central; ChromeDriver resolved by Selenium Manager for the installed Chrome |
 | JUnit | 6.1.3 (BOM) | JUnit 6 is the stable line; the card's "5.11+" floor is met |
@@ -22,7 +22,7 @@
 - Jackson 3 (`tools.jackson`) because json-schema-validator 3.x is built on it.
 
 ## Consequences
-- The Temurin install waits on a UAC prompt that only Miguel can approve (needs-miguel). The build is
-  JDK-vendor neutral: `JAVA_HOME` decides.
+- Temurin 25.0.5 is installed at `C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot` (UAC approved
+  2026-12-03). The build stays JDK-vendor neutral: `JAVA_HOME` decides, and the node scripts prefer Temurin.
 - Selenium Manager downloads ChromeDriver from the Chrome for Testing bucket, which publishes no hash. The
   resolved version is recorded in `evidence/`.

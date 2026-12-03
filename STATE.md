@@ -1,7 +1,7 @@
 # QA web with Selenium (Java) — state
 
 Last update: 2026-12-03
-Phase: F2 — Build (T1–T4 done; T5 next)
+Phase: F3 — Review (T1–T5 done; T6 next)
 
 ## Waiting on Miguel
 
@@ -13,7 +13,7 @@ none
 
 ## Next step
 
-- T5: benchmark control + B11–B20 with `bench.mjs`, scoreboard vs L42, `docs/selenium-vs-playwright.md`.
+- T6: diff-reviewer, review-risk, review-reliability; manager approval; merge and v1.0.0.
 
 ## Blocks
 

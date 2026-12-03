@@ -13,3 +13,5 @@
 - T4: 40 scenarios (E2E-001..028, R7-001..012) in nine classes; VerifyCatalogTest in `make ci` (68 tests).
   Control e2e 40/40 passed in 217 s. ADR-0008 (real clock, CDP emulation). R7-011 reload deadlock fixed by
   removing spent BiDi intercepts. Visual baselines for R7-009 at three sizes.
+- T5: bench control + B11–B20: 9/10 detected (B17 missed, as L42), 0 false positives, p50 193.8 s, 2549 LOC.
+  Scoreboard in docs/scoreboard; docs/selenium-vs-playwright.md. R10 probe e2e added; defect guard checked.

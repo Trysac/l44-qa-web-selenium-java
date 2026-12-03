@@ -29,3 +29,5 @@
 - **Remove a BiDi intercept as soon as its rules are spent.** ChromeDriver serialises a session's commands: a
   classic navigation that waits on a held document request blocks the `continueRequest` that would free it, and
   the session deadlocks until timeout.
+- **A green benchmark does not prove a failure path.** No bench run hit an unexpected console error, so R10 was
+  never exercised; prove it with a focused probe that triggers the failure on purpose.

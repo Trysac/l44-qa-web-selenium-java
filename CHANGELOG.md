@@ -15,3 +15,5 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
   seed and API client, and the SUT defect guard that suppresses the results write on mismatch.
 - The 40 catalogue scenarios (E2E-001..028, R7-001..012) and `VerifyCatalogTest`; ADR-0008 (real clock, CDP
   media and viewport emulation); R7-009 visual baselines. Control run 40/40 passed.
+- Seeded-defect benchmark (control + B11–B20) and `docs/scoreboard/`: 9/10 detected, 0 false positives;
+  `docs/selenium-vs-playwright.md`; R10 console-error probe on a real page.

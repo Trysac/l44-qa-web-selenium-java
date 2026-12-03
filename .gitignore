@@ -14,3 +14,6 @@ target/
 results/
 !docs/scoreboard/
 evidence/**/tmp/
+
+# visual mismatch output
+*.actual.png

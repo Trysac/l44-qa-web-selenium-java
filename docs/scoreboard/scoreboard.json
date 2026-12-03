@@ -1,0 +1,329 @@
+{
+  "schema" : "qa-scoreboard.v1",
+  "catalog" : "1.0.0",
+  "generated_at" : "2026-12-03T07:44:24+00:00",
+  "runners" : {
+    "cypress" : {
+      "runner_version" : "16.5.0",
+      "coverage" : {
+        "implemented" : 40,
+        "total" : 40
+      },
+      "detected" : 9,
+      "detectable" : 10,
+      "false_positives" : 0,
+      "p50_duration_s" : 96.92,
+      "loc" : 1052,
+      "runs" : 11
+    },
+    "playwright" : {
+      "runner_version" : "1.65.1",
+      "coverage" : {
+        "implemented" : 40,
+        "total" : 40
+      },
+      "detected" : 9,
+      "detectable" : 10,
+      "false_positives" : 0,
+      "p50_duration_s" : 73.858,
+      "loc" : 855,
+      "runs" : 11
+    },
+    "selenium" : {
+      "runner_version" : "4.54.0",
+      "coverage" : {
+        "implemented" : 40,
+        "total" : 40
+      },
+      "detected" : 9,
+      "detectable" : 10,
+      "false_positives" : 0,
+      "p50_duration_s" : 193.773,
+      "loc" : 2549,
+      "runs" : 11
+    }
+  },
+  "matrix" : {
+    "B01" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B02" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B03" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B04" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B05" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B06" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B07" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B08" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B09" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B10" : {
+      "cypress" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "not-run",
+        "scenarios" : [ ]
+      }
+    },
+    "B11" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-001" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-001" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-001" ]
+      }
+    },
+    "B12" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-010", "E2E-013", "R7-003" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-010", "E2E-013", "R7-003" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-010", "E2E-013", "R7-003" ]
+      }
+    },
+    "B13" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-012" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-012" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-012" ]
+      }
+    },
+    "B14" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-004" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-004" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-004" ]
+      }
+    },
+    "B15" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-011", "R7-002", "R7-005" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-011", "R7-002", "R7-005" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-011", "R7-002", "R7-005" ]
+      }
+    },
+    "B16" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-007" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-021", "R7-007" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-007", "R7-009" ]
+      }
+    },
+    "B17" : {
+      "cypress" : {
+        "result" : "missed",
+        "scenarios" : [ ]
+      },
+      "playwright" : {
+        "result" : "missed",
+        "scenarios" : [ ]
+      },
+      "selenium" : {
+        "result" : "missed",
+        "scenarios" : [ ]
+      }
+    },
+    "B18" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-002" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-002" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-002" ]
+      }
+    },
+    "B19" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-006" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-006" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-006" ]
+      }
+    },
+    "B20" : {
+      "cypress" : {
+        "result" : "detected",
+        "scenarios" : [ "E2E-009", "R7-009" ]
+      },
+      "playwright" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-009" ]
+      },
+      "selenium" : {
+        "result" : "detected",
+        "scenarios" : [ "R7-009" ]
+      }
+    }
+  },
+  "missing_runners" : [ ]
+}

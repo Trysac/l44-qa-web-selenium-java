@@ -25,7 +25,7 @@ class ConsoleErrorsE2eTest {
         .executeScript(
             "console.error('r10 probe console');"
                 + "setTimeout(() => { throw new Error('r10 probe uncaught'); }, 0);");
-    ui.until("both probe errors are logged", () -> console.all().size() >= 2);
+    ui.until("fewer than two probe errors logged", () -> console.all().size() >= 2);
 
     assertThatThrownBy(console::assertClean)
         .isInstanceOf(AssertionError.class)

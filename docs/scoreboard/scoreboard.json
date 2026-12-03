@@ -1,7 +1,7 @@
 {
   "schema" : "qa-scoreboard.v1",
   "catalog" : "1.0.0",
-  "generated_at" : "2026-12-03T07:44:24+00:00",
+  "generated_at" : "2026-12-03T07:59:22+00:00",
   "runners" : {
     "cypress" : {
       "runner_version" : "16.5.0",
@@ -39,7 +39,7 @@
       "detectable" : 10,
       "false_positives" : 0,
       "p50_duration_s" : 193.773,
-      "loc" : 2549,
+      "loc" : 2557,
       "runs" : 11
     }
   },

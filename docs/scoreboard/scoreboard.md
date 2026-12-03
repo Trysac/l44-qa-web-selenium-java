@@ -1,12 +1,12 @@
 # Scoreboard (catalog 1.0.0)
 
-Generated 2026-12-03T07:44:24+00:00.
+Generated 2026-12-03T07:59:22+00:00.
 
 | Runner | Version | Coverage | Detected (web) | False positives | p50 s | LOC | Runs |
 |---|---|---|---|---|---|---|---|
 | cypress | 16.5.0 | 40/40 | 9/10 | 0 | 96.9 | 1052 | 11 |
 | playwright | 1.65.1 | 40/40 | 9/10 | 0 | 73.9 | 855 | 11 |
-| selenium | 4.54.0 | 40/40 | 9/10 | 0 | 193.8 | 2549 | 11 |
+| selenium | 4.54.0 | 40/40 | 9/10 | 0 | 193.8 | 2557 | 11 |
 
 Pinned from L42 v1.0.0: cypress, playwright.
 

@@ -10,7 +10,7 @@ the L42 figures are pinned from `qa/l42/scoreboard.json` (L42 v1.0.0). Table: `d
 |---|---|---|---|---|---|---|
 | Playwright 1.65.1 | 40/40 | 9/10 | 0 | 73.9 | 76 | 855 |
 | Cypress 16.5.0 (Electron) | 40/40 | 9/10 | 0 | 96.9 | 136 | 1052 |
-| Selenium 4.54.0 (Java 25, BiDi) | 40/40 | 9/10 | 0 | 193.8 | 210 | 2549 |
+| Selenium 4.54.0 (Java 25, BiDi) | 40/40 | 9/10 | 0 | 193.8 | 210 | 2557 |
 
 - Selenium passes 40/40 on control, with no id unsupported (SPEC R8 asked for at least 38).
 - It detects the same nine defects as both L42 arms and misses B17, for the reason L42 documents: the seed

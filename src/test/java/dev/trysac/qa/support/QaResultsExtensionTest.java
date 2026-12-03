@@ -59,6 +59,20 @@ class QaResultsExtensionTest {
   }
 
   @Test
+  void aRunNameThatLeavesTheResultsDirFailsTheRunInsteadOfWriting(@TempDir Path dir) {
+    Path results = dir.resolve("results");
+    var run =
+        EngineTestKit.engine("junit-jupiter")
+            .configurationParameter(QaResultsExtension.RESULTS_DIR, results.toString())
+            .configurationParameter(QaResultsExtension.RUN, "../../escaped")
+            .selectors(selectClass(ScenarioFixtures.Sample.class))
+            .execute();
+    run.containerEvents().assertStatistics(stats -> stats.failed(1));
+    assertThat(dir.resolve("escaped/qa-results.json")).doesNotExist();
+    assertThat(results.resolve("escaped/qa-results.json")).doesNotExist();
+  }
+
+  @Test
   void aSuppressedRunWritesNoResults(@TempDir Path dir) {
     var results =
         EngineTestKit.engine("junit-jupiter")

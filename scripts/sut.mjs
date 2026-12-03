@@ -67,10 +67,20 @@ async function waitFor(url, seconds, label) {
   fail(`${label} did not answer ${url} within ${seconds}s (see .sut/logs)`);
 }
 
+// Image names the SUT runs under: a stale pid reused by another program after a reboot is left alone.
+const SUT_IMAGES = new Set(["java.exe", "node.exe", "cmd.exe"]);
+
+function ownsPid(pid) {
+  const out = spawnSync("tasklist", ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8" }).stdout ?? "";
+  const image = out.trim().split(",")[0]?.replaceAll('"', "").toLowerCase();
+  return SUT_IMAGES.has(image);
+}
+
 function kill(pid) {
   if (!pid) return;
-  if (win) spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
-  else {
+  if (win) {
+    if (ownsPid(pid)) spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+  } else {
     try {
       process.kill(-pid, "SIGTERM");
     } catch {
@@ -127,7 +137,7 @@ async function startWeb(pids) {
   kill(pids.web);
   delete pids.web;
   const out = build();
-  pids.web = startDetached("web", "npx", ["vite", "preview", "--outDir", out, "--port", String(WEB_PORT), "--strictPort"], { WEB_PORT: String(WEB_PORT), AFORO_API_URL: API }, L09);
+  pids.web = startDetached("web", "npx", ["vite", "preview", "--host", "127.0.0.1", "--outDir", out, "--port", String(WEB_PORT), "--strictPort"], { WEB_PORT: String(WEB_PORT), AFORO_API_URL: API }, L09);
   pids.run = run;
   writePids(pids);
   await waitFor(`${WEB}/`, 60, "L09 preview");

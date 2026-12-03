@@ -11,6 +11,16 @@ const win = process.platform === "win32";
 // cmd.exe here does not search the current directory (NoDefaultCurrentDirectoryInExePath), so the path is explicit.
 const MVN = win ? ".\\mvnw.cmd -B" : "./mvnw -B";
 const env = { ...process.env, JAVA_HOME: javaHome() };
+// A hand e2e run is named after the SUT build that is up (.sut/pids.json "run"), never "local": the
+// scoreboard accepts one run per defect set, and an unnamed control run would be a second control.
+if (target === "e2e" && !env.QA_RUN) {
+  const pidFile = join(".sut", "pids.json");
+  const run = existsSync(pidFile) ? JSON.parse(readFileSync(pidFile, "utf8")).run : undefined;
+  if (run) {
+    env.QA_RUN = run;
+    env.AFORO_QA_BUGS ??= run === "control" ? "" : run;
+  }
+}
 const tool = (main, args = "") => `${MVN} -q compile exec:java -Dexec.mainClass=dev.trysac.qa.tools.${main}${args ? ` "-Dexec.args=${args}"` : ""}`;
 
 /** @type {Record<string, {name: string, cmd: string}[]>} */

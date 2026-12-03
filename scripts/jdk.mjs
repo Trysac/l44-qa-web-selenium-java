@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const CANDIDATES = [
-  "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot",
+  "C:/Program Files/Eclipse Adoptium/jdk-25.0.5.10002-hotspot",
   join(homedir(), ".jdks", "corretto-25.0.3"),
 ];
 

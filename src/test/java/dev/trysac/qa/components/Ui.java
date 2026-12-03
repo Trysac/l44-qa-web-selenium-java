@@ -164,7 +164,10 @@ public final class Ui {
         });
   }
 
-  /** Waits for a condition the page cannot express as a locator. */
+  /**
+   * Waits for a condition the page cannot express as a locator. {@code what} is the timeout
+   * message, so it states the failure ("cancel is not focused"), not the condition.
+   */
   public void until(String what, BooleanSupplier condition) {
     until(what, TIMEOUT, condition);
   }
@@ -203,6 +206,16 @@ public final class Ui {
             + "el.dispatchEvent(new Event('change', {bubbles: true}));",
         visible(testId),
         value);
+  }
+
+  /**
+   * Waits until the shell knows the user's role: {@code /me} has loaded (the user menu carries the
+   * user id) and so have the organizations (the switcher shows). Role-gated links render only after
+   * both, so checking that one is absent before this passes vacuously.
+   */
+  public void roleKnown() {
+    attributeMatches(TestId.USER_MENU, "data-user-id", Pattern.compile(".+"));
+    visible(TestId.ORG_SWITCH);
   }
 
   /** Reloads the page. */

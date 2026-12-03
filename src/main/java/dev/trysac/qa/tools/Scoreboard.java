@@ -114,6 +114,24 @@ public final class Scoreboard {
   }
 
   /**
+   * One run per defect build and one control: a second run of the same set would overwrite the
+   * first cell (last write wins), and a run with two defects cannot say which one it caught.
+   */
+  private static void checkOneRunPerDefect(String runner, List<JsonNode> runs) {
+    Set<Set<String>> seen = new HashSet<>();
+    for (JsonNode r : runs) {
+      Set<String> bugs = new TreeSet<>();
+      r.get("bugs_active").forEach(b -> bugs.add(b.asString()));
+      if (bugs.size() > 1) {
+        throw new ScoreboardException(runner + ": a run activates more than one defect " + bugs);
+      }
+      if (!seen.add(bugs)) {
+        throw new ScoreboardException(runner + ": more than one run with bugs_active " + bugs);
+      }
+    }
+  }
+
+  /**
    * Builds the scoreboard.
    *
    * @param resultsDir the directory searched recursively for qa-results.json
@@ -136,8 +154,13 @@ public final class Scoreboard {
     for (var entry : byRunner.entrySet()) {
       String runner = entry.getKey();
       List<JsonNode> runs = entry.getValue();
+      checkOneRunPerDefect(runner, runs);
       JsonNode control =
           runs.stream().filter(r -> r.get("bugs_active").isEmpty()).findFirst().orElse(null);
+      if (control == null && runs.stream().anyMatch(r -> !r.get("bugs_active").isEmpty())) {
+        // A fresh failure only means "detected" against what already fails on the clean build.
+        throw new ScoreboardException(runner + ": defect runs need a control run to score against");
+      }
       Set<String> baseline = control == null ? Set.of() : withStatus(control, "failed");
       Set<String> implemented = new HashSet<>();
       for (JsonNode r : runs) {

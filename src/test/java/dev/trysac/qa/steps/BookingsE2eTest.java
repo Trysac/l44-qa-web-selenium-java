@@ -43,6 +43,7 @@ class BookingsE2eTest {
     new LoginPage(ui).login("emma");
     ui.visible(TestId.NAV_AGENDA);
     ui.visible(TestId.NAV_MY_BOOKINGS);
+    ui.roleKnown();
     for (String id :
         List.of(
             TestId.NAV_STAFF,

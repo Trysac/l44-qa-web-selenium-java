@@ -34,3 +34,19 @@
 - **Ban a call by its method shape, not by one way of writing it.** The first `TimeUnit.sleep` rule matched only
   three units behind a dot, so `TimeUnit.HOURS.sleep` and a static `SECONDS.sleep` passed Checkstyle. The rule now
   lists every unit with a word boundary; prove a ban with a probe file that holds each form.
+- **A setup failure is not a detection.** If the SUT is down or the driver fails to start, a defect run that
+  still writes qa-results scores the outage as a caught bug. `E2eExtension` now suppresses results on any setup
+  failure, and the guard mismatch just throws.
+- **Check that the role is known before asserting a link is absent.** Role-gated nav links render only after
+  `/me` and the orgs load; an absence check before that passes for any role. `Ui.roleKnown()` waits for both.
+- **Score one run per defect build, against one control.** Two runs of the same set overwrote the cell (last write
+  wins), a run with two defects could not say which it caught, and with no control every failure counted as a
+  detection. The scoreboard now rejects all three.
+- **Use forward slashes in Windows paths inside JS strings.** `"C:\Program Files\..."` lost its backslashes to
+  escapes, so `jdk.mjs` never found the JDK it listed.
+- **Kill only processes you started.** A stale PID file can name a process the OS has since reused;
+  `sut.mjs down` now checks the image name (java, node, cmd) before `taskkill`.
+- **Validate a name that becomes a path.** The run name names a folder under `results/`; `../..` wrote outside it.
+- **A hand e2e run must not add a second control.** `make e2e` named its run `local`, so the bench folder held two
+  control runs and the scoreboard picked whichever it read first. The e2e target now takes the run name from the
+  SUT build that is up (`.sut/pids.json`), and the scoreboard rejects a duplicate set.

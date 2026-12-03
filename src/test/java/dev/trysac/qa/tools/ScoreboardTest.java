@@ -76,10 +76,46 @@ class ScoreboardTest {
   }
 
   @Test
-  void withoutAControlRunFalsePositivesAreUnknown(@TempDir Path dir) {
+  void defectRunsWithoutAControlRunAreNotScored(@TempDir Path dir) {
     run(dir, "B11", List.of("B11"), 10, "R7-001");
+    assertThatThrownBy(() -> board().build(dir, Map.of(), null))
+        .isInstanceOf(ScoreboardException.class)
+        .hasMessageContaining("selenium: defect runs need a control run");
+  }
+
+  @Test
+  void aSecondRunOfTheSameDefectSetIsRejected(@TempDir Path dir) {
+    run(dir, "control", List.of(), 10);
+    run(dir, "B11", List.of("B11"), 10, "R7-001");
+    run(dir, "B11-again", List.of("B11"), 10);
+    assertThatThrownBy(() -> board().build(dir, Map.of(), null))
+        .isInstanceOf(ScoreboardException.class)
+        .hasMessageContaining("selenium: more than one run with bugs_active [B11]");
+  }
+
+  @Test
+  void aSecondControlRunIsRejected(@TempDir Path dir) {
+    run(dir, "control", List.of(), 10);
+    run(dir, "control-2", List.of(), 10, "E2E-005");
+    assertThatThrownBy(() -> board().build(dir, Map.of(), null))
+        .isInstanceOf(ScoreboardException.class)
+        .hasMessageContaining("selenium: more than one run with bugs_active []");
+  }
+
+  @Test
+  void aRunWithTwoActiveDefectsIsRejected(@TempDir Path dir) {
+    run(dir, "control", List.of(), 10);
+    run(dir, "B11-B12", List.of("B11", "B12"), 10, "R7-001");
+    assertThatThrownBy(() -> board().build(dir, Map.of(), null))
+        .isInstanceOf(ScoreboardException.class)
+        .hasMessageContaining("selenium: a run activates more than one defect [B11, B12]");
+  }
+
+  @Test
+  void aRunnerWithOnlyAControlLeavesLocUnknown(@TempDir Path dir) {
+    run(dir, "control", List.of(), 10);
     JsonNode sel = board().build(dir, Map.of(), null).get("runners").get("selenium");
-    assertThat(sel.get("false_positives").isNull()).isTrue();
+    assertThat(sel.get("false_positives").asInt()).isZero();
     assertThat(sel.get("loc").isNull()).isTrue();
   }
 

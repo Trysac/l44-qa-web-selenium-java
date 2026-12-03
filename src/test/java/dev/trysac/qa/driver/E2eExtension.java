@@ -37,15 +37,15 @@ public final class E2eExtension
     if (failed != null && !failed.isEmpty()) {
       throw new IllegalStateException(failed);
     }
-    QaConfig config = QaConfig.fromEnvironment();
-    Path downloads = downloads();
-    WebDriver driver = DriverFactory.start(config, downloads);
+    WebDriver driver = null;
     try {
+      QaConfig config = QaConfig.fromEnvironment();
+      Path downloads = downloads();
+      driver = DriverFactory.start(config, downloads);
       if (failed == null) {
         Optional<String> mismatch = DefectGuard.check(driver, config);
         root.put(GUARD, mismatch.orElse(""));
         if (mismatch.isPresent()) {
-          QaResultsExtension.suppressResults(context, mismatch.get());
           throw new IllegalStateException(mismatch.get());
         }
       }
@@ -60,7 +60,11 @@ public final class E2eExtension
       context.getStore(NS).put(BROWSER, browser);
       browser.api().reset();
     } catch (RuntimeException e) {
-      if (context.getStore(NS).get(BROWSER) == null) {
+      // A setup failure (SUT down, driver or reset error) says nothing about a seeded defect:
+      // writing
+      // results would score the outage as a detection, so the run keeps none.
+      QaResultsExtension.suppressResults(context, "scenario setup failed: " + e.getMessage());
+      if (driver != null && context.getStore(NS).get(BROWSER) == null) {
         driver.quit();
       }
       throw e;

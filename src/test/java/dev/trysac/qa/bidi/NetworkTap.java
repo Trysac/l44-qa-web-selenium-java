@@ -2,7 +2,6 @@ package dev.trysac.qa.bidi;
 
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -13,7 +12,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
@@ -125,13 +123,6 @@ public final class NetworkTap implements AutoCloseable {
     public void fail() {
       network.failRequest(request.id());
     }
-
-    /** Lets the request through after a delay, without blocking any thread. */
-    public void proceedAfter(Duration delay) {
-      CompletableFuture.runAsync(
-          this::proceed,
-          CompletableFuture.delayedExecutor(delay.toMillis(), TimeUnit.MILLISECONDS, workers));
-    }
   }
 
   private record Rule(Predicate<Request> match, Handler handler, AtomicInteger left) {}
@@ -200,8 +191,12 @@ public final class NetworkTap implements AutoCloseable {
     }
     Handler chosen = handler;
     workers.execute(() -> {
-      chosen.handle(held);
-      releaseWhenSpent();
+      try {
+        chosen.handle(held);
+      } finally {
+        // A throwing handler still spends its rule; without this the intercept would stay on.
+        releaseWhenSpent();
+      }
     });
   }
 
@@ -216,7 +211,11 @@ public final class NetworkTap implements AutoCloseable {
     }
   }
 
-  /** Applies {@code handler} to every matching request from now on. */
+  /**
+   * Applies {@code handler} to every matching request from now on. The rule is never spent, so the
+   * intercept stays on until {@link #close()}: no reload or classic navigation after it (see {@link
+   * #releaseWhenSpent()}).
+   */
   public NetworkTap on(Predicate<Request> match, Handler handler) {
     return add(match, handler, -1);
   }
@@ -282,7 +281,15 @@ public final class NetworkTap implements AutoCloseable {
 
   @Override
   public void close() {
+    // Open the gates and drop the intercept first, so no request stays blocked while the handlers
+    // are interrupted; then stop the workers and the BiDi listeners.
     gates.forEach(Gate::release);
+    synchronized (this) {
+      if (intercepting) {
+        network.removeIntercept(interceptId);
+        intercepting = false;
+      }
+    }
     workers.shutdownNow();
     network.close();
   }

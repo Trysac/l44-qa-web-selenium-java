@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
 import org.junit.jupiter.api.extension.BeforeTestExecutionCallback;
@@ -30,6 +31,8 @@ public final class QaResultsExtension
    * JUnit configuration parameter: the run name; defaults to {@code QA_RUN}, then {@code local}.
    */
   public static final String RUN = "qa.results.run";
+
+  private static final Pattern RUN_NAME = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]*");
 
   /** JUnit configuration parameter: the catalogue directory, {@code qa} by default. */
   public static final String QA_DIR = "qa.dir";
@@ -127,6 +130,13 @@ public final class QaResultsExtension
             .getConfigurationParameter(RUN)
             .or(() -> Optional.ofNullable(System.getenv("QA_RUN")).filter(s -> !s.isBlank()))
             .orElse("local");
+    if (!RUN_NAME.matcher(run).matches()) {
+      throw new IllegalArgumentException(
+          "run name must match "
+              + RUN_NAME.pattern()
+              + " (it names a folder under results/): "
+              + run);
+    }
     Path dir = Path.of(context.getConfigurationParameter(RESULTS_DIR).orElse("results"));
     double seconds = (System.nanoTime() - rec.startedNanos) / 1e9;
     QaResults.of(

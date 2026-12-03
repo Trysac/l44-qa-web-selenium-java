@@ -6,3 +6,4 @@ e5568e1fd7ea1a331d9ecdd64608faed041a295f61fff26cd5c8bdb780ee83e2  qa/bugs.yaml
 592fdf0664c71e89d67de3f28af10d8bd811e3be0b932997c1f4ea36f6503bc2  qa/schemas/qa-catalog.v1.schema.json
 a45bc0fcf4927941e1cdc9341dce852e1cb25ee4979ace1f1bb7e6e655336f7c  qa/schemas/qa-results.v1.schema.json
 c441237fe971b84e4182bcc5ec96458161ec9135f749ef6d6bb1984112cdace2  qa/schemas/qa-scoreboard.v1.schema.json
+484d14cade6ee329317ab4febb9521211cc001640005eedb73d146ed73d9c56e  qa/l42/scoreboard.json

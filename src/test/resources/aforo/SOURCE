@@ -1,0 +1,7 @@
+# Contract data from r1-aforo-spec tag v2.0.2, commit 1514501e3bd6426907d0bfd969dcaed0bdbe970e (as vendored in L42 v1.0.0).
+# seed.json = contract/seed/seed-v1.json; i18n-en/es.json = i18n/{en,es}.json;
+# testids.json = ROUTES and CONTRACT of packages/e2e/src/testids.ts, serialised to JSON (event route as /events/{eventId}).
+1b8fd013bd1febb2b3a6fc9468b7932afde34f9c57493a11715da13f31177c60  seed.json
+6f8dc3f85a3a5c941d40e824ef5d42f98729c72d9dc1a189432326a9aa4c0c3f  i18n-en.json
+8b30fe56cf2f8184324579500f190dc4e8fb1219f5c8336fbf388dcdd11c997f  i18n-es.json
+3993ee82518073538f2384260e4ac0fb873964f1e997f35630a57f191c8218c0  testids.json

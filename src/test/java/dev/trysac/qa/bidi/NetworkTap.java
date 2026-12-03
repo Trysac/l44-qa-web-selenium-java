@@ -193,6 +193,14 @@ public final class NetworkTap implements AutoCloseable {
     workers.execute(() -> {
       try {
         chosen.handle(held);
+      } catch (RuntimeException e) {
+        // Do not leave the page waiting on a request no handler will answer.
+        try {
+          held.fail();
+        } catch (RuntimeException alreadyAnswered) {
+          e.addSuppressed(alreadyAnswered);
+        }
+        throw e;
       } finally {
         // A throwing handler still spends its rule; without this the intercept would stay on.
         releaseWhenSpent();

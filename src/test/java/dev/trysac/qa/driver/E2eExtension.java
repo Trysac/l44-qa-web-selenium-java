@@ -59,7 +59,7 @@ public final class E2eExtension
               downloads);
       context.getStore(NS).put(BROWSER, browser);
       browser.api().reset();
-    } catch (RuntimeException e) {
+    } catch (RuntimeException | Error e) {
       // A setup failure (SUT down, driver or reset error) says nothing about a seeded defect:
       // writing
       // results would score the outage as a detection, so the run keeps none.

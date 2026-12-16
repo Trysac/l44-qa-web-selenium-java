@@ -1,4 +1,4 @@
-# L44 · QA web with Selenium (Java) — local gate and lab commands (private repo: no CI service).
+# L44 · QA web with Selenium (Java) — local gate and lab commands (local gate, no CI service).
 # Every recipe goes through scripts/run-target.mjs, which logs one line to devlog/ci.jsonl.
 # Without GNU make: ./make <target> (Git Bash) or .\make.cmd <target> (PowerShell).
 SHELL := /bin/sh

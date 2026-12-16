@@ -1,0 +1,11 @@
+title = "l44 gitleaks config"
+
+[extend]
+useDefault = true
+
+# The Aforo demo seed ships a fake webhook signing secret for its "Seed subscription".
+# It is test data of the reference app (same value in the upstream repo), not a credential.
+[[allowlists]]
+description = "Aforo seed fixture: fake webhook secret"
+paths = ['''src/test/resources/aforo/seed\.json''']
+regexes = ['''whsec_ad67eef621b8ee24ff50b4294df3d45ce9293664''']

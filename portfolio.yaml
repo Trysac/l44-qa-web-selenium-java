@@ -2,8 +2,8 @@
 schemaVersion: 1
 id: l44-qa-web-selenium-java
 title: QA web · Selenium (Java)
-tagline: The L42 catalogue in Java 25 + Selenium 4 BiDi, scored against the same seeded defects
-type: tooling
+tagline: L42 scenarios in Selenium 4 and Java 25, scored on seeded defects
+type: developer-tool
 domains: [testing, qa, accessibility, web-frontend]
 status: beta
 featured: false
@@ -13,12 +13,19 @@ stack: [java, selenium, webdriver-bidi, junit, assertj, axe-core, maven, jacoco,
 links:
   demo: null
   video: null
+  repo: https://github.com/Trysac/l44-qa-web-selenium-java
   caseStudy: hub
 problem: >-
   Selenium is often judged by flaky legacy suites. Few run it, written well, on the same scenarios and seeded
   defects as Playwright and Cypress.
-outcomes: []
+outcomes:
+  - 'The same 40 scenarios run in Java 25 + Selenium 4.54 (BiDi): 9 of 10 detectable seeded defects found, 0 false positives'
+  - 'Measured against Playwright and Cypress: Selenium p50 193.8 s and 2557 test LOC vs 73.9 s / 855 and 96.9 s / 1052 (docs/scoreboard/scoreboard.md)'
 evidence:
-  - { kind: other, source: docs/scoreboard/scoreboard.json }
+  - { kind: eval, source: docs/scoreboard/scoreboard.json }
+visibility: public
 highlights: [seeded-defects, webdriver-bidi, schema-checked-results, accessibility]
-learnings: []
+learnings:
+  - 'Selenium detected the same 9 of 10 seeded defects as Playwright and Cypress; the measurable cost is speed (about 2.6x slower than Playwright) and 3x the test code.'
+  - 'BiDi classes ship inside selenium-remote-driver, and URI.getPath() is null for opaque URLs (data:, blob:), which crashed the first network predicates until Request.path() returned an empty string.'
+  - 'networknt 3.x rejects relative $id values without a base IRI, so each schema must be loaded with its file URI as location.'

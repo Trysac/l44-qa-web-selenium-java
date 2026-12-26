@@ -5,7 +5,9 @@
 Los 40 escenarios del laboratorio QA L42, escritos en Java 25 con Selenium 4 y WebDriver BiDi, contra el mismo
 sistema Aforo (API L01 Spring Boot + web L09 React) y medidos con los mismos defectos sembrados (B11–B20).
 
-Estado: en curso. Ver `SPEC.md`, `docs/adr/` y `STATE.md`.
+Estado: v1.0.1, cerrado. Los 40 escenarios corrieron en Chrome el 2026-12-03 y detectaron 9 de los 10 defectos web
+sembrados ([marcador](docs/scoreboard/scoreboard.md)). La corrida en navegador necesita el cliente web `l09`, por ahora
+privado.
 
 ## Inicio rápido
 

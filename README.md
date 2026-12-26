@@ -5,7 +5,8 @@
 The 40 scenarios of the L42 QA lab, written in Java 25 with Selenium 4 and WebDriver BiDi, run against the same
 Aforo system under test (L01 Spring Boot API + L09 React web) and scored on the same seeded web defects (B11–B20).
 
-Status: in progress. See `SPEC.md`, `docs/adr/` and `STATE.md`.
+Status: v1.0.1, closed. The 40 scenarios ran in Chrome on 2026-12-03 and caught 9 of the 10 seeded web defects
+([scoreboard](docs/scoreboard/scoreboard.md)). The browser run needs the `l09` web client, which is private for now.
 
 ## Quick start
 
